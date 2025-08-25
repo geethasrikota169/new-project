@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Memories</title>
+  <link rel="stylesheet" href="next-style.css">
+  <style>
+    .memory-lane {
+      margin: 120px auto 40px auto;
+      max-width: 630px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      overflow-y: auto;
+      padding: 20px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #ff4081 #030027;
+    }
+    .memory-item {
+      position: relative;
+      width: 600px;
+      height: 500px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+      background: #fff;
+      margin: 0 auto;
+      transition: transform 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    .memory-date {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      color: #ffffff;
+      font-size: 1.1em;
+      text-align: center;
+      padding: 12px 20px 8px 20px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 22px 22px 0 0;
+      position: relative;
+      z-index: 2;
+      box-sizing: border-box;
+    }
+    .memory-item:hover {
+      transform: scale(1.04);
+      z-index: 2;
+    }
+    .memory-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0 0 22px 22px;
+      flex: 1 1 auto;
+      cursor: pointer;
+    }
+    .memory-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgb(123 123 123 / 45%);
+      color: #fff;
+      font-size: 1.3em;
+      text-align: center;
+      padding: 18px 20px 14px 20px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      border-radius: 0 0 22px 22px;
+    }
+    .end-caption{
+      color:black;
+    }
+    .memory-item:hover .memory-caption {
+      opacity: 1;
+    }
+    .memory-title {
+      text-align: center;
+      font-size: 2.7em;
+      letter-spacing: 1px;
+      color: #000000;
+    }
+    #back2-btn {
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      z-index: 1000;
+      padding: 10px 24px;
+      font-size: 1em;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      transition: background 0.2s;
+      display: block;
+    }
+    #back2-btn:hover {
+      background: #e91e63;
+    }
+    /* Fullscreen overlay styles */
+    .img-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.92);
+      justify-content: center;
+      align-items: center;
+    }
+    .img-modal.active {
+      display: flex;
+    }
+    .img-modal img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+      background: #fff;
+    }
+    .img-modal .close-modal {
+      position: absolute;
+      top: 40px;
+      right: 60px;
+      font-size: 2.5em;
+      color: #fff;
+      background: none;
+      border: none;
+      cursor: pointer;
+      z-index: 2100;
+      transition: color 0.2s;
+    }
+    .img-modal .close-modal:hover {
+      color: #ff4081;
+    }
+    @media (max-width: 700px) {
+      .memory-item {
+        width: 95vw;
+        height: 180px;
+      }
+      .memory-lane {
+        max-width: 98vw;
+      }
+      h1 {
+        font-size: 1.5em;
+        margin-top: 70px;
+      }
+      .memory-date {
+        font-size: 0.9em;
+        padding: 8px 10px 6px 10px;
+      }
+      .img-modal img {
+        max-width: 98vw;
+        max-height: 70vh;
+      }
+      .img-modal .close-modal {
+        top: 20px;
+        right: 20px;
+        font-size: 2em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="back2-btn">Back</button>
+  <h1 class="memory-title">Our Memories</h1>
+  <div class="memory-lane">
+    <div class="memory-item">
+      <div class="memory-date">29 Dec 2019</div>
+      <img class="memory-img" src="anu/pic1.jpg" alt="Memory 1">
+      <div class="memory-caption">Do you remember our very first outing?  It was all of us—Swapnika, Sreeja, Nithya, Akshaya, you, and me(as of what i remember).. We met at PVP and had such a good time together. And I think this is our very first picture was clicked  Back then, I never imagined that after 7 whole years, we’d end up being the kind of best friends who are stuck with each other for life. Honestly, that little moment turned into one of the most beautiful journeys of my life, and I wouldn’t trade it for anything.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">30 Jan 2020</div>
+      <img class="memory-img" src="anu/pic2.jpg" alt="Memory 2">
+      <div class="memory-caption">Our very first picture together in school, in our uniforms. Remember how we used to sneak a phone into class?  And omg—your blazer pockets were literally like Doraemon’s pocket. You carried so many things in them that sometimes pens and random stuff would even fall out through that tiny hole! Honestly, I kinda liked our school uniform—I just wish mine had been stitched properly to my size.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">1 Feb 2020</div>
+      <img class="memory-img" src="anu/pic3.jpg" alt="Memory 3">
+      <div class="memory-caption">Yaad hai farewell? I had sooo much fun! You were as cute as ever and we had such a great time together. The most memorable part for me was when they called the teachers to reward them, and the DJ played those songs for each teacher—it was just sooo funny and relatable, especially for Subba Rayadu sir. It all ended perfectly with us clicking pictures with our favourite teachers like Ramadevi ma’am, Shankar sir, and Subba Rayadu sir</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">22 Jan 2021</div>
+      <img class="memory-img" src="anu/pic4.png" alt="Memory 4">
+      <div class="memory-caption">Oh my god, how can someone be this cute—seriously, HOW?!  I’ve literally clicked hundreds of screenshots just to capture your cuteness, and yet you still don’t believe you’re cute. That honestly makes me both mad and sad. You know what? The first time I heard these lyrics from Hua Hain Aaj Pehli Baar, you were the very first person who came into my mind:
+        ‘Zameen se aasmaan tak hum,
+        Dhoondh aaye jahaan saara,
+        Banaa paaya nahi ab tak,
+        Khuda tumse koi pyara…</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">When you are baby</div>
+      <img class="memory-img" src="anu/pic5.png" alt="Memory 5">
+      <div class="memory-caption">I love babies, you know that right? I just loveee babies—and your baby pictures are by far the cutest ones ever. I guess wohi ek time tha jab tum sach mein innocent thee. Mujhe full sure hai ki jab se bolna seekh liya tab se tumne badmashi shuru kar di hogi . Even now I laugh so much remembering your naughty things as a kid—like taking people’s footwear and throwing them on another road.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">17 May 2021</div>
+      <img class="memory-img" src="anu/pic6.jpg" alt="Memory 6">
+      <div class="memory-caption">Our very first solo meetup after corona. During lockdown we literally spent endless hours talking—so much that even our family members started saying ‘pathi patni bhi aise baat nahi karthe’. And you know what? I actually sacrificed myself by putting this picture here, just so that you look cute (since this is your website). So yeah, you definitely owe me one. If I’m not wrong, that was also the day we watched Jathi Ratnalu movie.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">3 June 2021</div>
+      <img class="memory-img" src="anu/pic7.png" alt="Memory 7">
+      <div class="memory-caption">You and your cute actions… your actions are just as cute as you are. I know it sounds weird that I’m using the word cute in almost every caption, but honestly, what else can I use to describe you? You’re just too cute—how can I not say it again and again. God knows how many video calls we did. From Zoom to random calls, we did it all—watched movies together, laughed endlessly… and yaad hai, you even made me dance.. Stupid me for asking, right? You can forget many things but never that my mistake for asking.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">3 June 2021</div>
+      <img class="memory-img" src="anu/pic8.jpg" alt="Memory 8">
+      <div class="memory-caption">At this point of time, mere phone mein tere pics itne zyaada hain ki main bata bhi nahi sakta—literally more than my own pictures . I used to take screenshots of every silly, cute moment of yours, and unfortunately (or maybe fortunately), it’s always been like that. That’s how I ended up with thousands of your photos in my phone. And you know what? I’ll always have space for your silly pictures—agar storage khatam ho jaaye, toh main apne pics delete kar dunga but never yours.
+      There are just sooo many photos that I had to make a collage out of the best of the best, and honestly it took me more time to make that collage than the whole website itself —that’s how hard it is to pick the best out of the best.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">15 July 2021</div>
+      <img class="memory-img" src="anu/pic9.png" alt="Memory 9">
+      <div class="memory-caption">The day I actually understood what mood swings mean. Tumne itne kam time mein apne itne avatars dikhaye ki Dasavatharam movie mein Kamal Haasan bhi chhota lagta hai tumhare saamne. Shayad usne bhi itne avatars nahi kiye honge jitne tumne dikhaye us din!
+
+      Aunty main hi stupid tha jo samajh nahi paya ki us din tumne mujhe preview dikhaya tha—mera future as your best friend.Crystal clear trailer tha woh. Meri hi galti thi samajhne mein late ho gaya… tumhari koi galti nahi thi, tumne toh bilkul saaf-saaf dikhaya tha.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">9 Sept 2021</div>
+      <img class="memory-img" src="anu/pic9.2.png" alt="Memory 10">
+      <div class="memory-caption">Was it our first movie night? I think so… mostly. I don’t quite remember what movie it was, or even if it was our first Zoom movie or not. But one thing I’m 100% sure about is this—I stopped watching the movie and started watching you instead. Your expressions and the way you reacted to every scene were way more interesting than the film itself.
+      I clicked sooo many pictures that night —especially the moment you covered your face with a towel during a horror scene. Come on aunty, that was too cute! Your bayyam plus interest wali expressions are just out of this world. And btw, I think I look pretty cute in that middle picture too</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">8 Apr 2022</div>
+      <img class="memory-img" src="anu/pic10.jpg" alt="Memory 11">
+      <div class="memory-caption">1st time I came to your house—it was sooo sunny that I even ended up getting fever, remember? But still, we had so much fun that day. And aunty I didn’t get scared when you put on that mask… but I actually got scared when you removed it.
+      And btw, let’s be honest—my mask look definitely looked better than yours.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">27 May 2022</div>
+      <img class="memory-img" src="anu/pic11.jpg" alt="Memory 12">
+      <div class="memory-caption">Honestly, I don’t have much to say about this one—I hardly remember a thing. What I do remember is that thickshake, which I really liked. And after Vennela left, we watched some movie… but I can’t even recall the name now . I think I hadn’t slept well the night before, ‘cause I had dark circles. Yup, that’s it.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">7 Aug 2022</div>
+      <img class="memory-img" src="anu/pic12.jpg" alt="Memory 13">
+      <div class="memory-caption">Our very first Friendship Day—the day we actually met and tied bands. Thank God we’ve been able to continue this tradition till today. Remember those matchyy t-shirts? You, me, and Sreeja all got one. That Friendship Day it was Vennela, Sreeja, Krishna, you, and me… and wow, sometimes I still wonder how we managed to handle all of them together.
+        We had sooo much fun, took loads of pictures, and honestly sometimes I miss Sreeja—she’s always been that smiling, playful soul. And Krishna—such a funny, talkative, and genuinely good person.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">24 Aug 2022</div>
+      <img class="memory-img" src="anu/pic13.jpg" alt="Memory 14">
+      <div class="memory-caption">Your birthday—the very first one I attended. It was me, Sreeja, and Krishna… we ate loads of pizza, had so much fun. And remember, you idiot, you poured water on us, we had a mini water fight. Of course, you had clothes (it was your house!), but poor Sreeja and I had to blow-dry our wet clothes and wear them again.
+        Also, I really loved the gift I gave you that day—the picture on the stone. It perfectly represents that our friendship will always be as strong as a rock
+      </div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">19 Nov 2022</div>
+      <img class="memory-img" src="anu/pic14.jpg" alt="Memory 15">
+      <div class="memory-caption">Inter farewell… I still wish we hadn’t been fighting at that time. We would have had sooo much fun together, so much more than we did. I know it was my mistake, and I’m really sorry aunty—for everything I did back in 10th and inter. You are truly the best person I could ever ask for as a friend.
+      I’m so glad we moved past our differences. I just wish we had been together on that farewell day. But anyway, I guess bad things happen for a reason—and that fight definitely made our friendship stronger. I want us to always overcome every hurdle life throws at us and stay together, no matter what</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">5 Feb 2023</div>
+      <img class="memory-img" src="anu/pic14.2.jpg" alt="Memory 16">
+      <div class="memory-caption">Don’t remember much from this time, but one thing I’m sure of—we definitely weren’t fighting. It was before board exams when I met Sree… we played, watched a movie, and I’m pretty sure I fell asleep while watching. I think that’s actually when my ‘sleeping while watching movies at your house’ habit started. And seriously, you know how much I love movies—I never sleep during them! But for some reason, every time we watch a movie at your place, I sleep like a baby.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">5 Mar 2023</div>
+      <img class="memory-img" src="anu/pic15.jpg" alt="Memory 17">
+      <div class="memory-caption">Okay, you have to agree—I look cute in this picture, and so do you! Finally in this whole memory timeline I actually felt like I looked a little good, almost like you. My braces were off, my jaw looked decent, no tanning thanks to 2 years of AC, and of course some hairfall thanks to 2 years of stress.
+
+      This was during practicals time—we snuck in a phone, clicked pictures, and even made that trendy reel. We laughed like crazy in that video for obvious reasons. And omg, do you remember our micro xeroxes provided by the college printer? Never in my life did I imagine Babji sir would be the one to do that. He’s honestly such a good person… except when it comes to studies</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">11 Mar 2023</div>
+      <img class="memory-img" src="anu/pic16.jpg" alt="Memory 18">
+      <div class="memory-caption">Last day of college… some batches wore black and RC Sir was literally on fire that day. He kept arguing for no reason and even gave everyone wearing black the ‘option’ to go home, change, and come back for the English exam—like seriously, who would even do that?. RC had such a craze, everyone was hyped about him! And in all that confusion and rush, we smartly sneaked out of college , went to PVP, ate pizza and shakes , and came back 30 minutes late for the exam—terrified if teachers would notice.
+      That was the last day I sat in a class with you… and I honestly wish that happens again. I miss putting my hand on your bag while we walked, I miss disturbing you in the middle of class, I miss feeling jealous when you studied with someone else, I miss our silly fights, I miss who we were back then… I miss everything. I miss school and college, aunty.
+      </div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">29 Mar 2023</div>
+      <img class="memory-img" src="anu/pic17.jpg" alt="Memory 19">
+      <div class="memory-caption">Intermediate Exams Done – A New Chapter
+After our intermediate exams, we hung out at your house like always. Probably movies, random talks, and all the usual fun. But the best part was that little video we made — it’s still one of the cutest things ever. After that, so much changed… different colleges, new routines, new people. But that day was simple, happy, and one of those small memories I’ll always keep close.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">30 July 2023</div>
+      <img class="memory-img" src="anu/pic18.jpg" alt="Memory 20">
+      <div class="memory-caption">Like every year, I came over to your house and we tied our bands — our little tradition that still lives on . We hung out, watched movies, had food, and of course… me sleeping during the movie (as usual ). Simple day, but that’s what makes it special — the little things that feel like “us.”</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">24 Aug 2023</div>
+      <img class="memory-img" src="anu/pic19.jpg" alt="Memory 21">
+      <div class="memory-caption">Your 18th Birthday!!   
+        God, I still hate the gift I gave you. Usme tho tum achhi lag rahi thi (as usual, saree pics main jaise lagti ho), but mujhe dekh ke lag raha tha ki caricature ne dushmani nikal li ho mujhse. I swear I’m never buying customizable caricatures again — website pe cute tha, real life main bilkul nahi.
+        But the fact that you liked it… bas wahi kaafi hai. Even if it means meri beizzati for the 1000th time, I’ll happily go through it, if it makes you laugh. Aur haan… age mein adult bangayi ho, but not in mind or the things you do.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">08 Dec 2023</div>
+      <img class="memory-img" src="anu/pic20.jpg" alt="Memory 22">
+      <div class="memory-caption">Meetup After a Long Gap
+        After such a long time, finally we met — and instead of one full day, we stretched it into two half-days (best adjustment ever ).
+        Day 1: Bowling  + lunch 
+        Day 2: Movie  + shopping 
+
+        Even though it wasn’t a full day, we still managed to cover so much and make it feel special. Thank you for adjusting for me, aunty.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">04 Feb 2024</div>
+      <img class="memory-img" src="anu/pic21.jpg" alt="Memory 23">
+      <div class="memory-caption">Aunty, you’ve changed a lot — in such a good way. You became so understanding, I never imagined you would compromise or adjust for me the way you did. It really shows how much you love me and the efforts you’re putting into our friendship.
+      You became less gussa, more samajdhar. The way you’re possessive about me is honestly very sweet (maybe a little annoying at times) but your intentions are always pure. And the best part is, you’ve even improved there — instead of just being possessive, you now understand my situation too. That’s the kind of growth that makes me admire you more.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">04 Aug 2024</div>
+      <img class="memory-img" src="anu/pic22.jpg" alt="Memory 24">
+      <div class="memory-caption">Bas as usual, humne bands tie kiye, khana khaya, movie dekhi … aur main of course movie ke beech mein so gaya. Simple day but still special — kyunki tere saath tha.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">24 Aug 2024</div>
+      <img class="memory-img" src="anu/pic23.jpg" alt="Memory 25">
+      <div class="memory-caption">Your Birthday!! , Your dress was seriously awesome, tum bohot cute aur fantastic lag rahi thi. Phir bhi tum sabki bakwaas believe karti ho, like Afzal ki, but sach bolo toh you always look awesome. Nahi toh mere paas itni pictures tumhari hoti hi nahi, aur main itni baar bolta bhi nahi. So please, never doubt yourself.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">02 Jan 2025</div>
+      <img class="memory-img" src="anu/pic24.jpg" alt="Memory 26">
+      <div class="memory-caption">Our meetup this time Afzal joined us, and it was so much fun. We took some really funny pictures, and bowling was super fun too. The way Afzal and I teamed up, made jokes on you, and irritated you together was hilarious. Kash Afzal was actually a good guy, jaise humne socha tha. If that was true, we 4 members would have been such good friends — ekdum solid batch. I know you both became close friends in a short time, and you got hurt when you got to know the truth… but past is past, bhool jao sab okay?
+     Our meetups have become less, I know time nahi hain, but we are trying our best. Sometimes I wish we were in the same college, we would have done so many things together. We understand each other so much. But still, it is what it is. The meetups may have become less, but our friendship got stronger — and that’s what truly matters</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">15 May 2025</div>
+      <img class="memory-img" src="anu/pic25.jpg" alt="Memory 27">
+      <div class="memory-caption">Our 1st Nightout
+      Our first nightout was epic… or should I say hilarious? We literally spent half the night just selecting what to watch. Finally decided on something, and then guess what — I got sleepy, couldn’t control at all. Midnight ice cream was the best part though. We talked, laughed, and then slept till morning 10 I guess. Aur haan, ek baat — I actually took a picture when you were sleeping (not in a creepy way). Next time we really need to plan our meetups properly, warna aadha time bas “kya karein” mein hi chala jaata hai.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">03 Aug 2025</div>
+      <img class="memory-img" src="anu/pic26.jpg" alt="Memory 28">
+      <div class="memory-caption">Friendship Day and our little tradition continued — tied bands, ate together, and then you and Krishna straight away slept. Like seriously… almost 2 hours!  Meanwhile I didn’t sleep, just started a new series and kept watching. I tried many times to wake you up, but no use. Tumne clearly prove kar diya ki you are Khumbakarna ki asli behen. No matter what I did, you didn’t wake up.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">24 Aug 2025</div>
+      <img class="memory-img" src="anu/pic27.jpg" alt="Memory 29">
+      <div class="memory-caption">
+        Happy 20th Birthday Aunty Ji! 
+        Aaj tu 20 ka ho gaya, adult by age but kid by heart. And seriously, you are looking awesome in that dress . Nayi cheezein try kar rahi ho — that’s actually so good, proud of you!
+
+        You know what? I literally spent day and night (in hackathon) coding this website for you. You know how weak my memory recently is, but jab maine hamari pictures dekhi, toh saari backstories ekdum flood ho gayi. I tried my best to turn those moments into words here. Honestly I’m shocked I remembered so much — but I guess it’s because it’s you.
+
+        Aur haan, tu mujhse gussa thi na ki maine Insta aur WhatsApp stories pe proper post nahi kiya? Let me explain: it’s not ki I didn’t want to, but yaar I have wayyy too many memories, wayyy too many pics. Kaise fit karun ek single story me? Isiliye, I went bigger — ek pura website banaya, jisme maine sab kuch daal diya. All my words, all our memories, all our moments.
+      </div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">24 Aug 2025</div>
+      <img class="memory-img" src="anu/pic28.jpg" alt="Memory 30">
+      <div class="memory-caption">Remember one thing — you are strong, you are cute, and honestly the most beautiful person I’ve met. You’re perfect just the way you are. Don’t pay attention to people’s stupid talks, okay? You matter a lot, to many people and more than anyone to me.
+        Aur waise, jo maine bola uske proofs bhi mere paas hain.
+
+        Strong? Arre yaar, tu jab hit karti hai na, mujhe literally 2–3 din pain rehta hai .
+
+        Cute? That’s a fact, proof ki zarurat hi nahi… but still, agar chahiye toh this picture is enough.</div>
+    </div>
+    <div class="memory-item">
+      <div class="memory-date">Anushka</div>
+      <img class="memory-img" src="anu/end.jpg" alt="End ">
+      <div class="memory-caption end-caption">I’ll always be with you. Let’s turn these 7 years of friendship into many more, these 30 memories into a lifetime, and flood this page with countless moments. Love you so much aunty ❤ duniya ki sabse perfect best friend ho tum.</div>
+    </div>
+    
+
+
+
+  </div>
+  <!-- Fullscreen image modal -->
+  <div class="img-modal" id="img-modal">
+    <button class="close-modal" id="close-modal" title="Close">&times;</button>
+    <img id="modal-img" src="" alt="Full Memory">
+  </div>
+  <script>
+    document.getElementById('back2-btn').onclick = function() {
+      window.location.href = 'stripe.html';
+    };
+
+    // Full image modal logic
+    const modal = document.getElementById('img-modal');
+    const modalImg = document.getElementById('modal-img');
+    const closeModal = document.getElementById('close-modal');
+    document.querySelectorAll('.memory-img').forEach(img => {
+      img.addEventListener('click', function(e) {
+        modalImg.src = this.src;
+        modal.classList.add('active');
+      });
+    });
+    closeModal.onclick = function() {
+      modal.classList.remove('active');
+      modalImg.src = '';
+    };
+    // Also close modal on clicking outside the image
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+        modalImg.src = '';
+      }
+    });
+    // Optional: close modal on ESC key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Escape") {
+        modal.classList.remove('active');
+        modalImg.src = '';
+      }
+    });
+  </script>
+</body>
+</html>

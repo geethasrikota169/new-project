@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday!</title>
+  <link rel="stylesheet" href="stripe.css">
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+</head>
+<body>
+  <button id="back-btn">Back</button>
+  <div class="top-right-btns">
+    <button class="top-btn" id="cheerup-btn">Cheer Up</button>
+    <button class="top-btn" id="memories-btn">Memories</button>
+  </div>
+  <div class="main-content">
+    <div class="stripe-title">
+      <div class="happy-text">Happy</div>
+      <div class="birthday-line">
+        <span class="birthday-text-main">Birthday</span>
+        <img class="hat-img" src="./images/hat.png" alt="Hat">
+      </div>
+      <div class="birthday-line">
+        <span class="aunty-text">Aunty</span>
+      </div>
+
+    </div>
+  </div>
+  <div class="cute-text">How can someone be this beautiful?</div>
+  <div class="stripe-container">
+    <div class="stripe" id="stripe">
+      <div class="pic"><img src="aunty/a1.jpg" alt="pic1"></div>
+      <div class="pic"><img src="aunty/a2.jpg" alt="pic2"></div>
+      <div class="pic"><img src="aunty/a3.jpg" alt="pic3"></div>
+      <div class="pic"><img src="aunty/a4.jpg" alt="pic4"></div>
+      <div class="pic"><img src="aunty/a5.jpg" alt="pic5"></div>
+      <div class="pic"><img src="aunty/a6.2.jpg" alt="pic6"></div>
+      <div class="pic"><img src="aunty/a7.jpg" alt="pic7"></div>
+      <div class="pic"><img src="aunty/a8.jpg" alt="pic8"></div>
+      <div class="pic"><img src="aunty/a9.jpg" alt="pic9"></div>
+      <div class="pic"><img src="aunty/a10.jpg" alt="pic10"></div>
+    </div>
+  </div>
+  <script>
+    document.getElementById('back-btn').onclick = function() {
+      window.location.href = 'next.html';
+    };
+    document.getElementById('cheerup-btn').onclick = function() {
+      window.location.href = 'cheerup.html';
+    };
+    document.getElementById('memories-btn').onclick = function() {
+      window.location.href = 'memories.html';
+    };
+    // Stripe auto-scroll on hover (seamless loop)
+    const stripe = document.getElementById('stripe');
+    const stripeContainer = stripe.parentElement;
+    let animationId;
+    let pos = 0;
+    let speed = 1.2; // px per frame
+    // Duplicate children for infinite loop effect
+    const originalContent = stripe.innerHTML;
+    stripe.innerHTML += originalContent;
+    // Calculate the width of the original content only
+    function getOriginalWidth() {
+      let width = 0;
+      for (let i = 0; i < stripe.children.length / 2; i++) {
+        width += stripe.children[i].offsetWidth + parseInt(getComputedStyle(stripe.children[i]).marginLeft) + parseInt(getComputedStyle(stripe.children[i]).marginRight);
+      }
+      return width;
+    }
+    let originalWidth = 0;
+    function updateWidth() {
+      originalWidth = getOriginalWidth();
+    }
+    window.onload = updateWidth;
+    window.onresize = updateWidth;
+    function animate() {
+      pos += speed;
+      if (pos >= originalWidth) {
+        pos = 0;
+      }
+      stripe.style.transform = `translateX(${-pos}px)`;
+      animationId = requestAnimationFrame(animate);
+    }
+    stripeContainer.addEventListener('mouseenter', () => {
+      updateWidth();
+      if (!animationId) animate();
+    });
+    stripeContainer.addEventListener('mouseleave', () => {
+      cancelAnimationFrame(animationId);
+      animationId = null;
+    });
+  </script>
+</body>
+</html>

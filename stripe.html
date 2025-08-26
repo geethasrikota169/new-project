@@ -5,6 +5,39 @@
   <title>Happy Birthday!</title>
   <link rel="stylesheet" href="stripe.css">
   <link href="https://fonts.googleapis.com/css2?family=Titan+One&display=swap" rel="stylesheet">
+  <style>
+    .audio-toggle-btn {
+      position: absolute;
+      top: 17px;
+      right: 290px;
+      z-index: 2100;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .audio-toggle-btn:hover {
+      background: #e91e63;
+    }
+    @media (max-width: 700px) {
+      .audio-toggle-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3em;
+        bottom: 16px;
+        left: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
   <button id="back-btn">Back</button>
@@ -12,6 +45,12 @@
     <button class="top-btn" id="cheerup-btn">Cheer Up</button>
     <button class="top-btn" id="memories-btn">Memories</button>
   </div>
+  <!-- Hidden audio player for stripe-song.mp3 (autoplay) -->
+  <audio id="stripe-audio" src="stripe-song.mp3" autoplay></audio>
+  <!-- Play/Pause toggle button -->
+  <button id="audio-toggle" class="audio-toggle-btn" title="Pause/Play">
+    <span id="audio-icon"><i class="fa fa-pause"></i></span>
+  </button>
   <div class="main-content">
     <div class="stripe-title">
       <div class="happy-text">Happy</div>
@@ -22,7 +61,6 @@
       <div class="birthday-line">
         <span class="aunty-text">Aunty</span>
       </div>
-
     </div>
   </div>
   <div class="cute-text">How can someone be this beautiful?</div>
@@ -38,6 +76,10 @@
       <div class="pic"><img src="aunty/a8.jpg" alt="pic8"></div>
       <div class="pic"><img src="aunty/a9.jpg" alt="pic9"></div>
       <div class="pic"><img src="aunty/a10.jpg" alt="pic10"></div>
+      <div class="pic"><img src="aunty/a11.jpg" alt="pic11"></div>
+      <div class="pic"><img src="aunty/a12.jpg" alt="pic12"></div>
+      <div class="pic"><img src="aunty/a13.jpg" alt="pic13"></div>
+      <div class="pic"><img src="aunty/a14.jpg" alt="pic14"></div>
     </div>
   </div>
   <script>
@@ -89,6 +131,37 @@
       cancelAnimationFrame(animationId);
       animationId = null;
     });
+
+    // Try to autoplay the audio on page load (may require user interaction in some browsers)
+    window.addEventListener('DOMContentLoaded', function() {
+      var audio = document.getElementById('stripe-audio');
+      if (audio) {
+        audio.play().catch(function(){});
+      }
+    });
+
+    // Play/Pause toggle logic
+    const audio = document.getElementById('stripe-audio');
+    const audioToggle = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    audioToggle.onclick = function() {
+      if (audio.paused) {
+        audio.play();
+        audioIcon.innerHTML = '<i class="fa fa-pause"></i>';
+      } else {
+        audio.pause();
+        audioIcon.innerHTML = '<i class="fa fa-play"></i>';
+      }
+    };
+    // Update icon if user pauses/plays from elsewhere
+    audio.addEventListener('play', function() {
+      audioIcon.innerHTML = '<i class="fa fa-pause"></i>';
+    });
+    audio.addEventListener('pause', function() {
+      audioIcon.innerHTML = '<i class="fa fa-play"></i>';
+    });
   </script>
+  <!-- Font Awesome for play/pause icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </body>
 </html>

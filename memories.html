@@ -169,10 +169,47 @@
         font-size: 2em;
       }
     }
+    .audio-toggle-btn:hover {
+      background: #e91e63;
+    }
+    @media (max-width: 700px) {
+      .audio-toggle-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3em;
+        bottom: 16px;
+        left: 16px;
+      }
+    }
+    .audio-toggle-btn {
+      position: fixed;
+      bottom: 32px;
+      left: 32px;
+      z-index: 2100;
+      background: #ff4081;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 54px;
+      height: 54px;
+      font-size: 2em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
   <button id="back2-btn">Back</button>
+  <audio id="memories-audio" src="memories-song.mp3" autoplay></audio>
+  <!-- Play/Pause toggle button -->
+  <button id="audio-toggle" class="audio-toggle-btn" title="Pause/Play">
+    <span id="audio-icon"><i class="fa fa-pause"></i></span>
+  </button>
   <h1 class="memory-title">Our Memories</h1>
   <div class="memory-lane">
     <div class="memory-item">
@@ -286,7 +323,7 @@
       <div class="memory-date">29 Mar 2023</div>
       <img class="memory-img" src="anu/pic17.jpg" alt="Memory 19">
       <div class="memory-caption">Intermediate Exams Done – A New Chapter
-After our intermediate exams, we hung out at your house like always. Probably movies, random talks, and all the usual fun. But the best part was that little video we made — it’s still one of the cutest things ever. After that, so much changed… different colleges, new routines, new people. But that day was simple, happy, and one of those small memories I’ll always keep close.</div>
+      After our intermediate exams, we hung out at your house like always. Probably movies, random talks, and all the usual fun. But the best part was that little video we made — it’s still one of the cutest things ever. After that, so much changed… different colleges, new routines, new people. But that day was simple, happy, and one of those small memories I’ll always keep close.</div>
     </div>
     <div class="memory-item">
       <div class="memory-date">30 July 2023</div>
@@ -411,6 +448,32 @@ After our intermediate exams, we hung out at your house like always. Probably mo
       if (e.key === "Escape") {
         modal.classList.remove('active');
         modalImg.src = '';
+      }
+    });
+
+    const audio = document.getElementById('memories-audio');
+    const audioToggle = document.getElementById('audio-toggle');
+    const audioIcon = document.getElementById('audio-icon');
+    audioToggle.onclick = function() {
+      if (audio.paused) {
+        audio.play();
+        audioIcon.innerHTML = '<i class="fa fa-pause"></i>';
+      } else {
+        audio.pause();
+        audioIcon.innerHTML = '<i class="fa fa-play"></i>';
+      }
+    };
+    // Update icon if user pauses/plays from elsewhere
+    audio.addEventListener('play', function() {
+      audioIcon.innerHTML = '<i class="fa fa-pause"></i>';
+    });
+    audio.addEventListener('pause', function() {
+      audioIcon.innerHTML = '<i class="fa fa-play"></i>';
+    });
+    // Try to autoplay the audio on page load (may require user interaction in some browsers)
+    window.addEventListener('DOMContentLoaded', function() {
+      if (audio) {
+        audio.play().catch(function(){});
       }
     });
   </script>
